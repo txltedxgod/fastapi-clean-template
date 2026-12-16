@@ -1,5 +1,7 @@
 # fastapi-clean-template
 
+[English](README.md) · [Українська](README.uk.md)
+
 [![Python CI](https://github.com/txltedxgod/fastapi-clean-template/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/fastapi-clean-template/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
