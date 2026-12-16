@@ -2,48 +2,35 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-[![Python CI](https://github.com/txltedxgod/fastapi-clean-template/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/fastapi-clean-template/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![SQLAlchemy 2.0](https://img.shields.io/badge/SQLAlchemy-2.0_Async-D71E00.svg)](https://www.sqlalchemy.org/)
+Structured **FastAPI** starter service (`src/main.py`) with in-memory user CRUD, correlation-ID middleware, and request timing headers.
 
+---
 
-Enterprise-grade production FastAPI boilerplate with Clean Architecture, Domain-Driven Design (DDD), and async services.
+## Architecture & Endpoints
 
-## Architecture & Design
-
-Built with modern Python 3.11 asynchronous patterns, strict Pydantic v2 schemas, and standard 12-factor application conventions.
-
-### Directory Layout
-
-```
-├── src/
-│   ├── api/v1/         # Versioned REST controllers
-│   ├── core/           # Settings, structured logging & domain exceptions
-│   ├── schemas/        # Request / Response validation schemas
-│   ├── services/       # Core business logic and storage state machines
-│   └── main.py         # Application lifespan & middleware integration
-├── tests/
-│   ├── conftest.py     # Shared fixtures and mock clients
-│   └── test_service.py # Automated pytest test cases
-├── Dockerfile          # Multi-stage production container
-├── Makefile            # Standard developer commands (lint, test, run)
-└── pyproject.toml      # Tooling configuration (Ruff, mypy, pytest)
-```
+- **Entrypoint (`src/main.py`)**: FastAPI app with `/health` and `/api/v1/users` (`GET`, `POST`, `GET /{id}`, `DELETE /{id}`), backed by an in-memory store (`src/services/service.py`).
+- **Legacy sample (`app/api/router.py`)**: Secondary sample implementation covered by `tests/test_service.py`.
 
 ## Quick Start
 
 ```bash
-make install
-make test
-make run
+pip install -r requirements.txt
+uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-## Production Container
+### Docker Compose
 
 ```bash
 docker compose up -d --build
 ```
 
+## Testing & Linting
+
+```bash
+ruff check .
+pytest -v tests/
+```
+
 ## License
-MIT License
+
+[MIT](LICENSE)
